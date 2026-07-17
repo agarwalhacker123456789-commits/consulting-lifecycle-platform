@@ -1,0 +1,17 @@
+{
+  "rowKey": "customer.id",
+  "columns": ["customer", "latestCrmStatus", "activeLoanStatus", "activeSubsidy.policyYear", "activeSubsidy.policyType", "claims"],
+  "claimBlock": {"count": 10, "label": "claimSequence", "tooltip": ["status", "expectedAmount", "receivedAmount", "submittedDate"]},
+  "colors": {
+    "PAID_FULL": "emerald-500",
+    "PAID_PARTIAL": "emerald-400",
+    "DUE": "amber-400",
+    "SUBMITTED_TO_GOVT": "amber-500",
+    "APPROVED": "amber-300",
+    "LOCKED": "slate-400",
+    "REJECTED": "red-700",
+    "STAGNANT_CASE_ALERT": "red-700",
+    "DIAC_GOVERNMENT_DELAY_ALERT": "red-700"
+  }
+}
+
