@@ -1,3 +1,5 @@
+import base64
+import hashlib
 import os
 import secrets
 from enum import Enum
@@ -52,7 +54,7 @@ class Settings(BaseSettings):
         if self.database_url:
             self.database_url = normalize_database_url(self.database_url)
         if self.field_encryption_key:
-            Fernet(self.field_encryption_key.encode())
+            self.field_encryption_key = normalize_fernet_key(self.field_encryption_key)
         return self
 
 
@@ -63,6 +65,15 @@ def normalize_database_url(url: str) -> str:
     if url.startswith("postgresql://"):
         return url.replace("postgresql://", "postgresql+asyncpg://", 1)
     return url
+
+
+def normalize_fernet_key(secret: str) -> str:
+    """Accept a Fernet key or deterministically derive one from a strong platform secret."""
+    try:
+        Fernet(secret.encode())
+        return secret
+    except (ValueError, TypeError):
+        return base64.urlsafe_b64encode(hashlib.sha256(secret.encode()).digest()).decode()
 
 
 @lru_cache
